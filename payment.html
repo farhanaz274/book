@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>💳 Payment</h1>
+  <div id="booking-info"></div>
+
+  <form onsubmit="processPayment(event)">
+    <label>Name on Card: <input type="text" required></label><br>
+    <label>Card Number: <input type="text" maxlength="16" required></label><br>
+    <label>Expiry Date: <input type="month" required></label><br>
+    <label>CVV: <input type="password" maxlength="3" required></label><br>
+    <button type="submit">Pay Now</button>
+  </form>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const movie = params.get('movie');
+    const seats = params.get('seats');
+    document.getElementById('booking-info').innerText = `Movie: ${movie}\nSeats: ${seats}`;
+
+    function processPayment(e) {
+      e.preventDefault();
+      window.location.href = `ticket.html?movie=${movie}&seats=${seats}`;
+    }
+  </script>
+</body>
+</html>
